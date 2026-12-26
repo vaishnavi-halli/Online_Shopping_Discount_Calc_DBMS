@@ -1,56 +1,184 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Shopping Discount Calculator</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSmart | Discount Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Shopping Discount Calculator</h1>
-        <p>Calculate your savings and final shopping price!</p>
+    <nav class="navbar">
+        <a href="#home" class="brand">Shop<span>Smart.</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#offers">Offers</a>
+            <a href="#products">Products</a>
+            <a href="#insights">Insights</a>
+        </div>
+        <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle dark mode">🌙</button>
+    </nav>
 
-        <form id="productForm">
-            <input type="hidden" id="product_id">
+    <main class="container" id="home">
+        <section class="welcome">
+            <div class="welcome-content">
+                <span class="welcome-label">YOUR SMART SHOPPING SPACE</span>
+                <h1>Shop Smart.<br><span>Save More.</span></h1>
+                <p>Calculate discounts, manage your products and discover how much you save!</p>
+                <a href="#calculator" class="welcome-btn">Calculate Discount ↗</a>
+            </div>
+            <div class="welcome-art">
+                <div class="art-circle"></div>
+                <div class="shopping-bag">🛍️</div>
+                <div class="floating-tag">SALE<br>50% OFF</div>
+                <div class="floating-star">✦</div>
+            </div>
+        </section>
 
-            <label>Product Name</label>
-            <input type="text" id="product_name"
-                   placeholder="Enter product name" required>
+        <section class="summary-grid">
+            <div class="summary-card yellow-card">
+                <div class="summary-top"><span>Total Products</span><span class="summary-icon">📦</span></div>
+                <h2 id="totalProducts">0</h2><p>Products in your list</p>
+            </div>
+            <div class="summary-card pink-card">
+                <div class="summary-top"><span>Total Savings</span><span class="summary-icon">💰</span></div>
+                <h2 id="totalSavings">₹0.00</h2><p>Money saved on purchases</p>
+            </div>
+            <div class="summary-card lavender-card">
+                <div class="summary-top"><span>Average Discount</span><span class="summary-icon">🏷️</span></div>
+                <h2 id="averageDiscount">0%</h2><p>Average discount offered</p>
+            </div>
+        </section>
 
-            <label>Original Price (₹)</label>
-            <input type="number" id="original_price"
-                   placeholder="Enter original price"
-                   min="0.01" step="0.01" required>
+        <section class="main-card" id="calculator">
+            <div class="section-heading">
+                <div><span class="small-label">LET'S CALCULATE</span><h2>Discount Calculator ✨</h2>
+                    <p>Enter product details and see your savings instantly.</p></div>
+                <div class="heading-icon">🧮</div>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="product_id">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="product_name">Product Name</label>
+                        <input type="text" id="product_name" placeholder="e.g. Wireless Headphones" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="original_price">Original Price (₹)</label>
+                        <input type="number" id="original_price" placeholder="Enter original price" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="discount_percentage">Discount Percentage (%)</label>
+                        <input type="number" id="discount_percentage" placeholder="Enter discount" min="0" max="100" step="0.01" required>
+                    </div>
+                </div>
+                <div class="calculation-preview">
+                    <div><span class="preview-label">You Save</span><h3 id="previewDiscount">₹0.00</h3></div>
+                    <div class="preview-divider"></div>
+                    <div><span class="preview-label">Final Price</span><h2 id="previewFinal">₹0.00</h2></div>
+                    <span class="discount-tag" id="previewTag">0% OFF</span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="saveBtn" class="primary-btn">✨ Calculate & Save</button>
+                    <button type="button" id="resetBtn" class="secondary-btn">Clear</button>
+                </div>
+            </form>
+        </section>
 
-            <label>Discount Percentage (%)</label>
-            <input type="number" id="discount_percentage"
-                   placeholder="Enter discount"
-                   min="0" max="100" step="0.01" required>
+        <section class="main-card" id="offers">
+            <div class="section-heading">
+                <div><span class="small-label">QUICK DISCOUNT PICKS</span><h2>Offers & Deals 🎁</h2>
+                    <p>Choose a sample offer to apply its discount in the calculator.</p></div>
+                <div class="heading-icon">🏷️</div>
+            </div>
+            <div class="offers-grid">
+                <button type="button" class="offer-card offer-yellow" data-discount="10">
+                    <span class="offer-small">EVERYDAY DEAL</span><strong>10% OFF</strong><span>Save a little more</span><em>Use this offer ↗</em>
+                </button>
+                <button type="button" class="offer-card offer-pink" data-discount="20">
+                    <span class="offer-small">POPULAR DEAL</span><strong>20% OFF</strong><span>More value for money</span><em>Use this offer ↗</em>
+                </button>
+                <button type="button" class="offer-card offer-lavender" data-discount="30">
+                    <span class="offer-small">SPECIAL DEAL</span><strong>30% OFF</strong><span>Make your savings count</span><em>Use this offer ↗</em>
+                </button>
+                <button type="button" class="offer-card offer-grey" data-discount="50">
+                    <span class="offer-small">MEGA DEAL</span><strong>50% OFF</strong><span>Half-price example offer</span><em>Use this offer ↗</em>
+                </button>
+            </div>
+            <p class="demo-note">Note: These are sample discount options for demonstration, not live store offers.</p>
+        </section>
 
-            <button type="submit" id="saveBtn">Calculate & Save</button>
-        </form>
+        <section class="main-card" id="products">
+            <div class="section-heading">
+                <div><span class="small-label">YOUR COLLECTION</span><h2>Saved Products 🛍️</h2>
+                    <p>Manage all your discounted products in one place.</p></div>
+                <span class="product-count" id="productCount">0 Products</span>
+            </div>
+            <div class="product-toolbar">
+                <div class="search-box"><span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search your products..."></div>
+                <div class="view-buttons">
+                    <button type="button" id="tableViewBtn" class="view-btn active">☷ Table</button>
+                    <button type="button" id="cardViewBtn" class="view-btn">▦ Cards</button>
+                </div>
+            </div>
+            <div id="tableView" class="table-wrapper">
+                <table>
+                    <thead><tr><th>ID</th><th>Product</th><th>Original Price</th><th>Discount</th><th>You Save</th><th>Final Price</th><th>Actions</th></tr></thead>
+                    <tbody id="productList"></tbody>
+                </table>
+            </div>
+            <div id="cardView" class="product-grid"></div>
+            <div id="emptyMessage" class="empty-message">
+                <div>🛍️</div><h3>No products found!</h3><p>Add your first product using the discount calculator.</p>
+            </div>
+        </section>
 
-        <div id="result"></div>
+        <section class="main-card" id="insights">
+            <div class="section-heading">
+                <div><span class="small-label">YOUR SHOPPING SUMMARY</span><h2>Savings Insights 📊</h2>
+                    <p>A quick look at the savings from your saved products.</p></div>
+                <div class="heading-icon">💡</div>
+            </div>
+            <div class="insights-grid">
+                <div class="insight-box"><span>🏆 Highest Discount</span><strong id="highestDiscount">—</strong><p id="highestDiscountName">Add products to see this insight.</p></div>
+                <div class="insight-box"><span>💎 Biggest Saving</span><strong id="biggestSaving">₹0.00</strong><p id="biggestSavingName">Add products to see this insight.</p></div>
+                <div class="insight-box"><span>🧾 Average Product Price</span><strong id="averagePrice">₹0.00</strong><p>Average original price</p></div>
+            </div>
+            <h3 class="insight-list-heading">Product-wise Savings</h3>
+            <div id="savingsList" class="savings-list"><p class="insight-empty">Your product savings will appear here.</p></div>
+        </section>
 
-        <h2>Saved Products</h2>
+        <footer>
+            <div class="footer-brand">ShopSmart.</div>
+            <p>Making every purchase a smarter one. 💛</p>
+            <p>Shopping Discount Calculator</p>
+        </footer>
+    </main>
 
-        <button onclick="loadProducts()">View Products</button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Product</th>
-                    <th>Original Price</th>
-                    <th>Discount %</th>
-                    <th>Discount Amount</th>
-                    <th>Final Price</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+    <!-- Floating shortcuts -->
+    <button type="button" id="floatingBag" class="floating-bag" aria-label="Go to saved products">
+        🛍️ <span id="floatingBagCount">0</span>
+    </button>
+    <button type="button" id="helpBtn" class="help-button" aria-label="Open help">?</button>
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
 
-            <tbody id="productList"></tbody>
-        </table>
+    <!-- Help panel -->
+    <div id="helpPanel" class="help-panel" aria-hidden="true">
+        <div class="help-panel-heading"><strong>ShopSmart Help</strong>
+            <button type="button" id="closeHelp" aria-label="Close help">×</button></div>
+        <p>Here's how to use the website:</p>
+        <ol>
+            <li>Enter a product name and its original price.</li>
+            <li>Enter a discount percentage or choose an offer.</li>
+            <li>Check your savings and final price preview.</li>
+            <li>Select <b>Calculate & Save</b> to add the product.</li>
+            <li>Edit, delete or search saved products anytime.</li>
+        </ol>
+        <p class="help-note">Your products are saved in this browser.</p>
     </div>
 
     <script src="script.js"></script>
